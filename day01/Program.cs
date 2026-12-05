@@ -1,2 +1,3 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+﻿string[] lines = System.IO.File.ReadAllLines("./input_test_1.txt");
+foreach (string line in lines)
+    Console.WriteLine(line);
