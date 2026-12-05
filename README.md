@@ -3,8 +3,11 @@
 https://adventofcode.com/2026
 
 will be using C# this year,
+
 going back to my "roots",
+
 gotta preserve my ability to code and think fast in the age of AI,
+
 gotta preserve the joy of coding by hand
 
 ## recipes
