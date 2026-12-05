@@ -2,7 +2,8 @@
 
 var idCountDict = new Dictionary<int, int>();
 
-string[] lines = File.ReadAllLines("./input_test_1.txt");
+string[] lines = File.ReadAllLines("./input_1.txt");
+// string[] lines = File.ReadAllLines("./input_test_1.txt");
 foreach (string line in lines)
 {
     var id = int.Parse(line);
