@@ -14,6 +14,7 @@ foreach (string line in lines)
 }
 
 var topThreeIDs = new List<int>();
+var leastThreeIDs = new List<int>();
 foreach (var (id, count) in idCountDict)
 {
     // Console.WriteLine($"{id}: {count}");
@@ -21,20 +22,42 @@ foreach (var (id, count) in idCountDict)
     if (topThreeIDs.Count < 3)
     {
         topThreeIDs.Add(id);
-        continue;
+    }
+    else
+    {
+        // always remove the one with the least number
+        topThreeIDs.Sort((a, b) => { return idCountDict[a] > idCountDict[b] ? 1 : -1; });
+
+        foreach (var topID in topThreeIDs)
+        {
+            var targetCount = idCountDict[topID];
+            if (count > targetCount)
+            {
+                topThreeIDs.Remove(topID);
+                topThreeIDs.Add(id);
+                break;
+            }
+        }
     }
 
-    // always remove the one with the least number
-    topThreeIDs.Sort((a, b) => { return idCountDict[a] > idCountDict[b] ? 1 : -1; });
-
-    foreach (var topID in topThreeIDs)
+    if (leastThreeIDs.Count < 3)
     {
-        var targetCount = idCountDict[topID];
-        if (count > targetCount)
+        leastThreeIDs.Add(id);
+    }
+    else
+    {
+        // always remove the one with the largest number
+        leastThreeIDs.Sort((a, b) => { return idCountDict[a] < idCountDict[b] ? 1 : -1; });
+
+        foreach (var leastID in leastThreeIDs)
         {
-            topThreeIDs.Remove(topID);
-            topThreeIDs.Add(id);
-            break;
+            var targetCount = idCountDict[leastID];
+            if (count < targetCount)
+            {
+                leastThreeIDs.Remove(leastID);
+                leastThreeIDs.Add(id);
+                break;
+            }
         }
     }
 }
@@ -43,3 +66,8 @@ foreach (var id in topThreeIDs)
     Console.WriteLine(id);
 
 Console.WriteLine(topThreeIDs[0] * topThreeIDs[1] * topThreeIDs[2]);
+
+foreach (var id in leastThreeIDs)
+    Console.WriteLine(id);
+
+Console.WriteLine(leastThreeIDs[0] * leastThreeIDs[1] * leastThreeIDs[2]);
